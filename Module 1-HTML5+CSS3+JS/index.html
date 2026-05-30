@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Local Community Event Portal</title>
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- ========================================= -->
+    <!-- Exercise 1: HTML5 Base Template Completed -->
+    <!-- ========================================= -->
+
+    <!-- ========================================= -->
+    <!-- Exercise 2: Navigation and Linking -->
+    <!-- ========================================= -->
+
+    <!-- Navigation -->
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#registration">Register</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <hr />
+
+    <!-- ========================================= -->
+    <!-- Exercise 3: Welcome Banner -->
+    <!-- ========================================= -->
+
+    <div id="welcomeBanner">
+      <h1>Welcome to the Local Community Event Portal</h1>
+
+      <p>
+        Register for upcoming events and stay connected with your community.
+      </p>
+
+      <p>
+        <span style="color: red; font-weight: bold">
+          Special Offer: Register today and get priority access!
+        </span>
+      </p>
+
+      <p class="highlight">New events added every week.</p>
+    </div>
+
+    <!-- Main -->
+    <main>
+      <section class="eventCard" id="home">
+        <h2>Home</h2>
+        <p>
+          Welcome to the community portal where residents can explore events and
+          activities.
+        </p>
+      </section>
+
+      <section class="eventCard" id="events">
+        <h2>Events</h2>
+        <p>Upcoming events will be displayed here.</p>
+      </section>
+
+      <section class="eventCard">
+        <h2>Upcoming Events</h2>
+
+        <div id="eventContainer"></div>
+      </section>
+
+      <!-- ========================================= -->
+      <!--  JS Exercise 8: Event Handling -->
+      <!-- ========================================= -->
+
+      <section class="eventCard">
+        <h2>Event Search & Filter</h2>
+
+        <select id="categoryFilter">
+          <option value="All">All</option>
+          <option value="Technology">Technology</option>
+          <option value="Music">Music</option>
+        </select>
+
+        <br /><br />
+
+        <input type="text" id="searchBox" placeholder="Search events" />
+
+        <br /><br />
+
+        <button id="registerBtn">Register Event</button>
+
+        <p id="eventMessage"></p>
+      </section>
+
+      <!-- ========================================= -->
+      <!--  JS Exercise 9: Async JavaScript -->
+      <!-- ========================================= -->
+
+      <section class="eventCard">
+        <h2>Load Events</h2>
+
+        <button onclick="loadEvents()">Load Events</button>
+
+        <p id="loadingMessage"></p>
+
+        <ul id="eventList"></ul>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- Exercise 4: Image Gallery for Community Events -->
+      <!-- ========================================= -->
+
+      <section class="eventCard" id="gallery">
+        <h2>Community Event Gallery</h2>
+
+        <table class="img-table" border="1">
+          <tr>
+            <th>Event 1</th>
+            <th>Event 2</th>
+            <th>Event 3</th>
+          </tr>
+          <tr>
+            <td>
+              <img
+                src="https://picsum.photos/200/150?random=1"
+                alt="Tech Meetup"
+                title="Tech Meetup"
+                class="event-image"
+              />
+              <p>Tech Meetup 2025</p>
+            </td>
+
+            <td>
+              <img
+                src="https://picsum.photos/200/150?random=2"
+                alt="Music Festival"
+                title="Music Festival"
+                class="event-image"
+              />
+              <p>Music Festival</p>
+            </td>
+
+            <td>
+              <img
+                src="https://picsum.photos/200/150?random=3"
+                alt="Food Fair"
+                title="Food Fair"
+                class="event-image"
+              />
+              <p>Food Fair</p>
+            </td>
+          </tr>
+
+          <tr>
+            <td>
+              <img
+                src="https://picsum.photos/200/150?random=4"
+                alt="Art Exhibition"
+                title="Art Exhibition"
+                class="event-image"
+              />
+              <p>Art Exhibition</p>
+            </td>
+
+            <td>
+              <img
+                src="https://picsum.photos/200/150?random=5"
+                alt="Sports Day"
+                title="Sports Day"
+                class="event-image"
+              />
+              <p>Sports Day</p>
+            </td>
+
+            <td>
+              <img
+                src="https://picsum.photos/200/150?random=6"
+                alt="Community Workshop"
+                title="Community Workshop"
+                class="event-image"
+              />
+              <p>Community Workshop</p>
+            </td>
+          </tr>
+        </table>
+      </section>
+
+      <img
+        id="specialImage"
+        src="https://picsum.photos/250/150"
+        alt="Community Event"
+        ondblclick="enlargeImage()"
+      />
+
+      <!-- ========================================= -->
+      <!-- Exercise 5: Event Registration Form -->
+      <!-- ========================================= -->
+
+      <section class="eventCard" id="registration">
+        <h2>Event Registration</h2>
+
+        <form id="registrationForm">
+          <label for="name">Full Name:</label><br />
+          <input
+            type="text"
+            id="name"
+            name="name"
+            placeholder="Enter your name"
+            required
+            autofocus
+          />
+          <span id="nameError" class="error"></span>
+          <br /><br />
+          <br /><br />
+
+          <label for="email">Email:</label><br />
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            required
+          />
+          <span id="emailError" class="error"></span>
+          <br /><br />
+          <br /><br />
+
+          <label for="phone">Phone Number:</label><br />
+          <input
+            type="text"
+            id="phone"
+            placeholder="Enter 10-digit phone number"
+            onblur="validatePhone()"
+          />
+          <br /><br />
+
+          <label for="eventDate">Event Date:</label><br />
+          <input type="date" id="eventDate" required />
+          <br /><br />
+
+          <label for="eventType">Event Type:</label><br />
+          <select id="eventType" onchange="showFee()">
+            <option value="">Select Event</option>
+            <option value="Tech Meetup">Tech Meetup</option>
+            <option value="Music Festival">Music Festival</option>
+            <option value="Food Fair">Food Fair</option>
+          </select>
+
+          <p id="eventFee"></p>
+          <br />
+
+          <button type="button" onclick="clearPreferences()">
+            Clear Preferences
+          </button>
+          <br />
+          <br />
+
+          <label for="message">Message:</label><br />
+          <textarea
+            id="message"
+            rows="5"
+            cols="40"
+            placeholder="Additional details"
+            onkeyup="countCharacters()"
+          ></textarea>
+
+          <p>
+            Characters Typed:
+            <span id="charCount">0</span>
+          </p>
+          <br /><br />
+
+          <button type="submit" onclick="submitMessage()">Register</button>
+
+          <br /><br />
+
+          <output id="confirmationMessage"></output>
+        </form>
+      </section>
+      <!-- ========================================= -->
+      <!-- JS Exercise 12: AJAX & Fetch API -->
+      <!-- ========================================= -->
+
+      <section class="eventCard">
+        <h2>Submit Registration to Server</h2>
+
+        <button id="sendDataBtn">Send Registration</button>
+
+        <p id="serverResponse"></p>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- Exercise 7: Video Invite with Media Events -->
+      <!-- ========================================= -->
+
+      <section class="eventCard" id="videoInvite">
+        <h2>Community Event Promo Video</h2>
+
+        <video id="promoVideo" width="600" controls oncanplay="videoReady()">
+          <source
+            src="https://www.w3schools.com/html/mov_bbb.mp4"
+            type="video/mp4"
+          />
+
+          Your browser does not support video.
+        </video>
+
+        <p id="videoStatus"></p>
+      </section>
+
+      <section class="eventCard" id="contact">
+        <h2>Contact</h2>
+        <p>Contact the city council for assistance.</p>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- Exercise 9: Geolocation for Event Mapping -->
+      <!-- ========================================= -->
+
+      <section class="eventCard" id="location">
+        <h2>Find Nearby Events</h2>
+
+        <button onclick="findLocation()">Find Nearby Events</button>
+
+        <p id="locationResult"></p>
+      </section>
+
+      <section class="eventCard">
+        <h2>Box Model Demo</h2>
+
+        <div class="hiddenBox">visibility:hidden example</div>
+
+        <div class="noneBox">display:none example</div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- CSS Exercise 9: Multiple Columns Layout -->
+      <!-- ========================================= -->
+
+      <section class="eventCard">
+        <h2>Community Bulletin</h2>
+
+        <div class="newsArticle">
+          The Local Community Event Portal helps residents stay informed about
+          upcoming events, workshops, festivals, awareness programs, volunteer
+          opportunities, and city council announcements. Residents can register
+          for events online, provide feedback, access learning resources, and
+          explore activities happening nearby. Community engagement strengthens
+          local development, encourages collaboration, and creates opportunities
+          for learning and networking among citizens. The city council continues
+          to organize educational, cultural, and recreational activities
+          throughout the year to promote community participation and growth.
+        </div>
+      </section>
+
+      <!-- ========================================= -->
+      <!-- Exercise 14: jQuery -->
+      <!-- ========================================= -->
+
+      <section class="eventCard">
+        <h2>jQuery Demo</h2>
+
+        <button id="registerBtn">Register Event</button>
+
+        <button id="showBtn">Show Card</button>
+
+        <button id="hideBtn">Hide Card</button>
+
+        <div id="eventCardDemo">
+          <h3>Tech Meetup</h3>
+
+          <p>Community technology event.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 Local Community Event Portal</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="main.js"></script>
+  </body>
+</html>
